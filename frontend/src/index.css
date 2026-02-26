@@ -1,0 +1,57 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #f0f2f5;
+}
+
+/* Permet le zoom sur mobile */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Tables scrollables horizontalement sur mobile */
+.ant-table-wrapper {
+  overflow-x: auto !important;
+}
+
+.ant-table {
+  min-width: 600px;
+}
+
+/* Modals adaptées au mobile */
+@media (max-width: 768px) {
+  .ant-modal {
+      max-width: calc(100vw - 16px) !important;
+      margin: 8px auto !important;
+  }
+
+  .ant-modal-body {
+      padding: 16px !important;
+  }
+
+  .ant-card-body {
+      padding: 12px !important;
+  }
+
+  /* Boutons plus grands sur mobile pour le touch */
+  .ant-btn {
+      min-height: 36px;
+  }
+
+  /* Texte des tableaux plus petit sur mobile */
+  .ant-table-cell {
+      font-size: 13px !important;
+      padding: 8px 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ant-typography h3 { font-size: 16px !important; }
+  .ant-typography h4 { font-size: 14px !important; }
+}

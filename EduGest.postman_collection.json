@@ -1,0 +1,2231 @@
+{
+  "info": {
+    "name": "EduGest API",
+    "description": "Collection complète pour tester toutes les API de la plateforme EduGest",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Auth",
+      "item": [
+        {
+          "name": "Login Super Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.token) {",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    console.log('Token sauvegardé automatiquement');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"identifiant\": \"superadmin@edugest.com\",\n    \"password\": \"admin@2024\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Directeur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.token) {",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    console.log('Token directeur sauvegardé');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"identifiant\": \"directeur@isd.ci\",\n    \"password\": \"Directeur@2024!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Educateur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.token) {",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    console.log('Token educateur sauvegardé');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"identifiant\": \"educateur@isd.ci\",\n    \"password\": \"EduGest@2024!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Secretaire",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.token) {",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    console.log('Token secretaire sauvegardé');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"identifiant\": \"secretaire@isd.ci\",\n    \"password\": \"EduGest@2024!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Professeur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.token) {",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    console.log('Token professeur sauvegardé');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"identifiant\": \"prof.maths@isd.ci\",\n    \"password\": \"EduGest@2024!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Etudiant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.token) {",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    console.log('Token etudiant sauvegardé');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"identifiant\": \"CI-2024-00001\",\n    \"password\": \"15052000\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mon Profil",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Changer Mot de Passe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ancien_password\": \"Admin@2024!\",\n    \"nouveau_password\": \"NouveauMotDePasse@2024!\",\n    \"nouveau_password_confirmation\": \"NouveauMotDePasse@2024!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/changer-mot-de-passe",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "changer-mot-de-passe"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Ecoles",
+      "item": [
+        {
+          "name": "Créer une école",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"Institut Superieur de Daloa\",\n    \"code\": \"isd\",\n    \"email\": \"contact@isd.ci\",\n    \"telephone\": \"+225 07 00 00 00\",\n    \"adresse\": \"Daloa, Cote d'Ivoire\",\n    \"systeme\": \"trimestre\",\n    \"directeur_nom\": \"KOUASSI\",\n    \"directeur_prenom\": \"Jean\",\n    \"directeur_email\": \"directeur@isd.ci\",\n    \"directeur_password\": \"Directeur@2024!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ecoles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ecoles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister les écoles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/ecoles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ecoles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Voir une école",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/ecoles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ecoles",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Modifier une école",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"Institut Superieur de Daloa Modifie\",\n    \"telephone\": \"+225 07 11 11 11\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ecoles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ecoles",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Statistiques",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/statistiques",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "statistiques"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Personnel",
+      "item": [
+        {
+          "name": "Créer un Educateur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"BAMBA\",\n    \"prenom\": \"Amadou\",\n    \"email\": \"educateur@isd.ci\",\n    \"role\": \"educateur\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/personnel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personnel"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Créer une Secrétaire",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"TRAORE\",\n    \"prenom\": \"Fatou\",\n    \"email\": \"secretaire@isd.ci\",\n    \"role\": \"secretaire\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/personnel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personnel"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Créer un Professeur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"KONE\",\n    \"prenom\": \"Ibrahim\",\n    \"email\": \"prof.maths@isd.ci\",\n    \"role\": \"professeur\",\n    \"matieres\": [\n        {\n            \"matiere_id\": 1,\n            \"classe_id\": 1\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/personnel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personnel"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister le Personnel",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/personnel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "personnel"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Filieres",
+      "item": [
+        {
+          "name": "Créer une filière",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"BTS Informatique\",\n    \"description\": \"Filiere BTS option Informatique\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/filieres",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "filieres"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister les filières",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/filieres",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "filieres"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Voir une filière",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/filieres/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "filieres",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Modifier une filière",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"BTS Informatique Modifie\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/filieres/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "filieres",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Supprimer une filière",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/filieres/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "filieres",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Classes",
+      "item": [
+        {
+          "name": "Créer une classe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"filiere_id\": 1,\n    \"nom\": \"INFO 1\",\n    \"niveau\": 1,\n    \"annee_scolaire\": \"2024-2025\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/classes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "classes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister les classes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/classes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "classes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Voir une classe",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/classes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "classes",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Modifier une classe",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"INFO 1 Modifie\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/classes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "classes",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Matieres",
+      "item": [
+        {
+          "name": "Créer une matière",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"Mathematiques\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/matieres",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "matieres"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister les matières",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/matieres",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "matieres"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ajouter matière à filière avec coefficient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"matiere_id\": 1,\n    \"coefficient\": 4\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/filieres/1/matieres",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "filieres",
+                "1",
+                "matieres"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Modifier coefficient d'une matière",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"coefficient\": 3\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/filieres/1/matieres/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "filieres",
+                "1",
+                "matieres",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Periodes",
+      "item": [
+        {
+          "name": "Créer 1er Trimestre",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"1er Trimestre\",\n    \"numero\": 1,\n    \"type\": \"trimestre\",\n    \"date_debut\": \"2024-09-15\",\n    \"date_fin\": \"2024-12-20\",\n    \"annee_scolaire\": \"2024-2025\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/periodes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "periodes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Créer 2ème Trimestre",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"2eme Trimestre\",\n    \"numero\": 2,\n    \"type\": \"trimestre\",\n    \"date_debut\": \"2025-01-06\",\n    \"date_fin\": \"2025-03-28\",\n    \"annee_scolaire\": \"2024-2025\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/periodes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "periodes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Créer 3ème Trimestre",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"3eme Trimestre\",\n    \"numero\": 3,\n    \"type\": \"trimestre\",\n    \"date_debut\": \"2025-04-14\",\n    \"date_fin\": \"2025-06-27\",\n    \"annee_scolaire\": \"2024-2025\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/periodes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "periodes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister les périodes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/periodes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "periodes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Activer une période",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"actif\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/periodes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "periodes",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Etudiants",
+      "item": [
+        {
+          "name": "Créer un étudiant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"YAPI\",\n    \"prenom\": \"Michel\",\n    \"date_naissance\": \"2000-05-15\",\n    \"email\": \"yapi.michel@gmail.com\",\n    \"matricule\": \"CI-2024-00001\",\n    \"classe_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/etudiants",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "etudiants"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister les étudiants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/etudiants",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "etudiants"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Voir un étudiant",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/etudiants/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "etudiants",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Supprimer un étudiant",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/etudiants/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "etudiants",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - Notes",
+      "item": [
+        {
+          "name": "Ajouter une note devoir",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"user_id\": 6,\n    \"matiere_id\": 1,\n    \"classe_id\": 1,\n    \"periode_id\": 1,\n    \"note\": 14.5,\n    \"type\": \"devoir\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/notes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ajouter une note examen",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"user_id\": 6,\n    \"matiere_id\": 1,\n    \"classe_id\": 1,\n    \"periode_id\": 1,\n    \"note\": 12,\n    \"type\": \"examen\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/notes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister les notes d'une classe",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notes?classe_id=1&matiere_id=1&periode_id=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notes"
+              ],
+              "query": [
+                {
+                  "key": "classe_id",
+                  "value": "1"
+                },
+                {
+                  "key": "matiere_id",
+                  "value": "1"
+                },
+                {
+                  "key": "periode_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mes notes (étudiant)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/mes-notes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mes-notes",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Moyennes Matieres",
+      "item": [
+        {
+          "name": "Calculer moyennes d'une matière",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/moyennes-matieres/calculer/1/1/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "moyennes-matieres",
+                "calculer",
+                "1",
+                "1",
+                "1"
+              ],
+              "description": "Format: /calculer/{classeId}/{matiereId}/{periodeId}"
+            }
+          }
+        },
+        {
+          "name": "Mes moyennes (étudiant)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/mes-moyennes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mes-moyennes",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 - Conduites",
+      "item": [
+        {
+          "name": "Ajouter note de conduite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"user_id\": 6,\n    \"periode_id\": 1,\n    \"note\": 17\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/conduites",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "conduites"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister les conduites d'une classe",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/conduites?classe_id=1&periode_id=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "conduites"
+              ],
+              "query": [
+                {
+                  "key": "classe_id",
+                  "value": "1"
+                },
+                {
+                  "key": "periode_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 - Bulletins",
+      "item": [
+        {
+          "name": "Calculer moyennes générales d'une classe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/bulletins/calculer/1/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bulletins",
+                "calculer",
+                "1",
+                "1"
+              ],
+              "description": "Format: /calculer/{classeId}/{periodeId}"
+            }
+          }
+        },
+        {
+          "name": "Mon bulletin (étudiant)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/mon-bulletin/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mon-bulletin",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 - Bulletins Annuels",
+      "item": [
+        {
+          "name": "Calculer moyenne annuelle d'une classe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/bulletins-annuels/calculer/1/2024-2025",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bulletins-annuels",
+                "calculer",
+                "1",
+                "2024-2025"
+              ],
+              "description": "Format: /calculer/{classeId}/{anneeScolaire}"
+            }
+          }
+        },
+        {
+          "name": "Mon bulletin annuel (étudiant)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/mon-bulletin-annuel/2024-2025",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mon-bulletin-annuel",
+                "2024-2025"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 - Examens",
+      "item": [
+        {
+          "name": "Créer un examen",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"BTS Informatique 2024\",\n    \"type\": \"BTS\",\n    \"annee\": 2024,\n    \"date_debut\": \"2025-01-15\",\n    \"date_fin\": \"2025-01-18\",\n    \"filieres\": [\n        {\n            \"filiere_id\": 1,\n            \"seuil_points\": 240\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/examens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "examens"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister les examens",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/examens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "examens"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Voir un examen",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/examens/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "examens",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Modifier statut examen",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"statut\": \"en_cours\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/examens/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "examens",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 - Salles",
+      "item": [
+        {
+          "name": "Créer une salle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"Salle A\",\n    \"capacite\": 50,\n    \"localisation\": \"Batiment Principal Rez de chaussee\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/salles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "salles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Créer Salle B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"Salle B\",\n    \"capacite\": 40,\n    \"localisation\": \"Batiment Principal 1er etage\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/salles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "salles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister les salles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/salles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "salles"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 - Convocations",
+      "item": [
+        {
+          "name": "Attribuer salles automatiquement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/convocations/attribuer/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "convocations",
+                "attribuer",
+                "1"
+              ],
+              "description": "Format: /attribuer/{examenId}"
+            }
+          }
+        },
+        {
+          "name": "Envoyer emails de convocation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/convocations/envoyer-emails/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "convocations",
+                "envoyer-emails",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Télécharger liste PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/convocations/1/liste/pdf",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "convocations",
+                "1",
+                "liste",
+                "pdf"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Télécharger liste Excel",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/convocations/1/liste/excel",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "convocations",
+                "1",
+                "liste",
+                "excel"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Liste par filière PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/convocations/1/liste/filiere/1/pdf",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "convocations",
+                "1",
+                "liste",
+                "filiere",
+                "1",
+                "pdf"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Liste par salle PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/convocations/1/liste/salle/1/pdf",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "convocations",
+                "1",
+                "liste",
+                "salle",
+                "1",
+                "pdf"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 - Resultats Examens",
+      "item": [
+        {
+          "name": "Publier les résultats",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/resultats-examens/publier/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "resultats-examens",
+                "publier",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Recherche publique par numéro de table",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/resultats/recherche/BTS-2024-00001",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "resultats",
+                "recherche",
+                "BTS-2024-00001"
+              ],
+              "description": "Route publique - pas besoin de token"
+            }
+          }
+        },
+        {
+          "name": "Mes résultats (étudiant)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/mes-resultats-examens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mes-resultats-examens"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister tous les résultats d'un examen",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/resultats-examens?examen_id=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "resultats-examens"
+              ],
+              "query": [
+                {
+                  "key": "examen_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
